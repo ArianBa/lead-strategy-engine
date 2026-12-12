@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your 90-Day AI Efficiency Roadmap · {{ r.business_name }}</title>
+</head>
+<body style="margin:0; padding:0; background:#f2f2f0; font-family:Helvetica, Arial, sans-serif; color:#1f1f1f;">
+<div style="max-width:640px; margin:0 auto; padding:24px 16px;">
+
+  <div style="background:#1a1a1a; color:#f5c64a; padding:30px; text-align:center; border-radius:8px;">
+    <div style="font-size:12px; letter-spacing:3px; font-weight:bold;">STARK LOGIC | LEAD STRATEGY ENGINE</div>
+    <h1 style="color:#ffffff; margin:10px 0; font-size:26px; line-height:1.25;">Your 90-Day AI Efficiency Roadmap</h1>
+    <div style="color:#d9d9d9; font-size:14px;">Prepared for {{ r.prospect_first_name }} · {{ r.business_name }}</div>
+  </div>
+
+  <div style="background:#ffffff; padding:28px; border-radius:8px; margin-top:16px; line-height:1.6; font-size:15px;">
+
+    <div style="font-size:12px; letter-spacing:2px; color:#7a5c12; font-weight:bold;">SECTION 01</div>
+    <h2 style="margin:4px 0 12px; font-size:21px;">Executive Summary: The Bleeding Neck</h2>
+    <p style="margin:0 0 12px;"><strong>{{ r.executive_summary.headline }}</strong></p>
+    {% for p in r.executive_summary.paragraphs %}<p style="margin:0 0 12px;">{{ p }}</p>{% endfor %}
+    <p style="margin:0 0 12px;">Projected time lost today: <strong>{{ fmt_range(r.weekly_hours_lost) }} hours per week</strong>.</p>
+    {% if r.assumptions %}
+    <p style="margin:0 0 4px; font-size:13px; color:#555555;">Assumptions we made from your answers:</p>
+    <ul style="margin:0 0 12px; padding-left:20px; font-size:13px; color:#555555;">{% for a in r.assumptions %}<li>{{ a }}</li>{% endfor %}</ul>
+    {% endif %}
+
+    <div style="font-size:12px; letter-spacing:2px; color:#7a5c12; font-weight:bold; margin-top:28px;">SECTION 02</div>
+    <h2 style="margin:4px 0 12px; font-size:21px;">The 10-Hour Dividend: Manual Tasks to Eliminate</h2>
+    {% for c in r.ai_clones %}
+    <div style="background:#f7f5ef; border-radius:8px; padding:16px 18px; margin:0 0 12px;">
+      <div style="font-weight:bold; font-size:16px;">🤖 AI Clone #{{ loop.index }}: {{ c.name }}</div>
+      <p style="margin:6px 0;">{{ c.what_it_does }}</p>
+      <div style="font-size:13px; color:#555555;">Connects: {{ c.tools | join(', ') }} · Projected time saved: <strong>{{ fmt_range(c.hours_saved_per_week) }} hrs/week</strong></div>
+    </div>
+    {% endfor %}
+    <p style="margin:0 0 12px;">Combined projection: <strong>{{ total_saved }} hours back every week</strong>.</p>
+
+    <div style="font-size:12px; letter-spacing:2px; color:#7a5c12; font-weight:bold; margin-top:28px;">SECTION 03</div>
+    <h2 style="margin:4px 0 12px; font-size:21px;">The Symmetry Architecture: Your AI Tech Stack</h2>
+    <p style="margin:0 0 12px;">{{ r.tech_stack.summary }}</p>
+    <ul style="margin:0 0 12px; padding-left:20px;">
+      {% for t in r.tech_stack.tools %}<li style="margin-bottom:4px;"><strong>{{ t.name }}</strong>: {{ t.role }}</li>{% endfor %}
+    </ul>
+
+    <div style="font-size:12px; letter-spacing:2px; color:#7a5c12; font-weight:bold; margin-top:28px;">SECTION 04</div>
+    <h2 style="margin:4px 0 12px; font-size:21px;">90-Day Phased Roadmap</h2>
+    {% for ph in r.roadmap_phases %}
+    <div style="border:1px solid #e3e0d6; border-radius:8px; padding:14px 18px; margin:0 0 12px;">
+      <div style="font-size:12px; letter-spacing:2px; color:#7a5c12; font-weight:bold;">{{ ph.days | upper }}</div>
+      <div style="font-weight:bold; font-size:16px; margin:2px 0 6px;">{{ ph.title }}</div>
+      <ul style="margin:0 0 6px; padding-left:20px;">{% for a in ph.actions %}<li>{{ a }}</li>{% endfor %}</ul>
+      <div style="font-size:14px;"><strong>Expected outcome:</strong> {{ ph.expected_outcome }}</div>
+    </div>
+    {% endfor %}
+
+    <div style="font-size:12px; letter-spacing:2px; color:#7a5c12; font-weight:bold; margin-top:28px;">SECTION 05</div>
+    <h2 style="margin:4px 0 12px; font-size:21px;">ROI &amp; Success Metrics</h2>
+    <p style="margin:0 0 8px; font-size:13px; color:#555555;">All figures are projections based on your intake answers.</p>
+    <ul style="margin:0 0 12px; padding-left:20px;">
+      {% for m in r.success_metrics %}<li style="margin-bottom:4px;"><strong>{{ m.metric }}:</strong> {{ m.target }}</li>{% endfor %}
+    </ul>
+
+    <div style="font-size:12px; letter-spacing:2px; color:#7a5c12; font-weight:bold; margin-top:28px;">SECTION 06</div>
+    <h2 style="margin:4px 0 12px; font-size:21px;">Your Monthly Maintenance Partnership</h2>
+    <p style="margin:0 0 12px;">{{ r.maintenance.summary }}</p>
+    <ul style="margin:0 0 12px; padding-left:20px;">
+      {% for i in r.maintenance.inclusions %}<li style="margin-bottom:4px;">{{ i }}</li>{% endfor %}
+    </ul>
+
+    <div style="background:#1a1a1a; color:#ffffff; border-radius:8px; padding:24px; margin-top:28px;">
+      <div style="font-size:12px; letter-spacing:2px; color:#f5c64a; font-weight:bold;">SECTION 07 · THE NEXT MOVE</div>
+      <p style="margin:10px 0;">{{ r.next_move_intro }}</p>
+      <p style="margin:10px 0;">The next step is a 15-minute Strategy Sync with Stark Logic. On that call, we will review your roadmap together, map out the exact first automation, show you a live demo of a similar AI Clone in action, and give you a clear implementation plan — including exactly where your first 5–10 hours will come back.</p>
+    </div>
+  </div>
+
+  <div style="text-align:center; font-size:12px; color:#777777; padding:16px;">© {{ year }} Stark Logic · Prepared for {{ r.business_name }}</div>
+</div>
+</body>
+</html>
